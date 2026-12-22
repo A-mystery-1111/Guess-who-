@@ -247,7 +247,7 @@
 
       if (rule) {
         this.links.push({ a: idA, b: idB, type: rule.unlocks ? 'deduction' : 'corroborated' });
-        this._spawnSparks(midX, midY, rule.unlocks ? '#3be8a0' : '#ff3b5c', rule.unlocks ? 24 : 14);
+        this._spawnSparks(midX, midY, rule.unlocks ? '#8fa97e' : '#b33939', rule.unlocks ? 24 : 14);
         window.NoirAudio.linkValid();
         this._showFeedback(rule.message, 'good');
 
@@ -267,7 +267,7 @@
         this.renderLines();
         if (this.onValidRule) this.onValidRule(rule);
       } else {
-        this._spawnSparks(midX, midY, '#f5a64b', 18);
+        this._spawnSparks(midX, midY, '#d99b43', 18);
         window.NoirAudio.linkInvalid();
         this._showFeedback('No clear link — spark rejected (-5 Credibility).', 'bad');
         nA.el.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 });
@@ -354,7 +354,7 @@
         const sag = Math.min(36, dist * 0.08);
         const cx = (p1.x + p2.x) * 0.5;
         const cy = (p1.y + p2.y) * 0.5 + sag;
-        const stroke = l.type === 'deduction' ? '#ff3b5c' : '#f5a64b';
+        const stroke = l.type === 'deduction' ? '#b33939' : '#c49a52';
         html += `<path d="M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}" stroke="${stroke}" stroke-width="${l.type === 'deduction' ? 3 : 2}" fill="none" stroke-opacity="0.9" filter="url(#redGlow)"/>`;
       });
 
@@ -363,7 +363,7 @@
         if (src) {
           const p1 = this._pinCoords(src);
           const p2 = this.linkPointer;
-          html += `<path d="M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}" stroke="#ff3b5c" stroke-width="2.2" stroke-dasharray="6 5" fill="none"/>`;
+          html += `<path d="M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}" stroke="#b33939" stroke-width="2.2" stroke-dasharray="6 5" fill="none"/>`;
         }
       }
 

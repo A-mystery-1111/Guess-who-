@@ -1,16 +1,16 @@
 /**
- * GUESS WHO? — Single Source of Truth Case Data Module
- * ----------------------------------------------------
+ * GUESS WHO? — Single Source of Truth Case Data Module (Victorian Noir Edition)
+ * ---------------------------------------------------------------------------
  * Edit this file to tweak copy, reorder clues, adjust contradiction rules,
  * or drop in a 4th suspect in minutes — no engine edits required!
  */
 (function () {
   window.CASE_DATA = {
     meta: {
-      caseId: 'NT-2091-04',
+      caseId: 'VN-1897-04',
       title: 'GUESS WHO?',
       victim: 'Dr. Aris Sato',
-      location: 'Skyline Residence & Private Clinic — 3F Penthouse',
+      location: 'Gaslamp Medical Annex — 3rd Floor Study',
       startingCredibility: 100,
       invalidLinkPenalty: 5,
       wrongPresentPenalty: 12,
@@ -18,115 +18,115 @@
       freeHints: 1
     },
 
-    /* Scene hotspots mapped to normalized world coordinates (0..1) inside the 2.5D lounge */
+    /* 8 Clues mapped to normalized world coordinates (0..1) inside the foggy gaslamp study */
     clues: [
       {
-        id: 'oxygen_rig',
-        title: 'Rigged Oxygen Valve',
-        shortTitle: 'Oxygen Malfunction',
-        location: 'East Climate Panel',
+        id: 'oxygen_report',
+        title: '23:15 Oxygen Malfunction Report',
+        shortTitle: '23:15 Oxygen Report',
+        location: 'East Oxygen Manifold',
         time: '23:15',
         icon: 'vent',
         hotspot: { x: 0.87, y: 0.36, label: 'Oxygen Valve', zoom: 1.55 },
-        summary: 'Dr. Sato was found dead at 23:15, initially ruled an oxygen malfunction in his room. Equipment serial logs still tie the system to his funder, Elena Kurosawa.',
-        detail: 'INITIAL RULING: OXYGEN MALFUNCTION\n> ASSET OWNER: E. KUROSAWA (FOUNDATION)\n> FORENSIC FLAG: Valve tampered manually; time of death precedes 23:11.',
+        summary: 'The medical researcher was found dead at 23:15, initially ruled an oxygen malfunction in his locked room. Equipment records still tie the apparatus to funder Elena Kurosawa.',
+        detail: 'INITIAL RULING: OXYGEN MALFUNCTION\n> ASSET OWNER: E. KUROSAWA\n> NOTE: Valve tampered manually; time of death precedes the 23:11 lock-in.',
         boardPos: { x: 80, y: 70 },
-        boardSub: 'Linked to funder; dead before 23:11'
+        boardSub: 'Ruled malfunction; tied to funder'
       },
       {
-        id: 'witness_2306',
-        title: '23:06 Corridor Sighting',
-        shortTitle: '23:06 Sighting',
-        location: 'North Balcony Entrance',
+        id: 'journalist_walk',
+        title: 'Journalist Firing & 23:06 Walk',
+        shortTitle: '23:06 Walk Sighting',
+        location: 'Entrance Hall Log',
         time: '23:06',
         icon: 'badge',
-        hotspot: { x: 0.14, y: 0.50, label: 'Corridor Entrance', zoom: 1.5 },
-        summary: 'Staff saw journalist Mara Vance at the entrance, and a witness spotted her walking toward the doctor’s room at 23:06 — a five-minute walk that undercuts her claim he called her at 23:11.',
-        detail: 'WITNESS LOG [23:06]:\n> SUBJECT: M. VANCE (JOURNALIST)\n> PATH: Entrance → Room (5 min walk)\n> CONTRADICTS: Claimed 23:11 call from Dr. Sato',
+        hotspot: { x: 0.14, y: 0.50, label: 'Corridor Door', zoom: 1.5 },
+        summary: 'After interviewing the victim about mysterious patient deaths, Mara Vance was fired for "false reports" yet kept interviewing him. She claims a 23:11 call, but staff saw her at the entrance and a witness spotted her walking toward the room at 23:06 (a 5-minute walk).',
+        detail: 'WITNESS LOG [23:06]:\n> SUBJECT: M. VANCE (JOURNALIST)\n> ROUTE: Entrance → Room (5 min walk)\n> CONTRADICTS: Claimed 23:11 call',
         boardPos: { x: 310, y: 70 },
-        boardSub: '5-min walk breaks 23:11 call alibi'
+        boardSub: 'Fired reporter; 5-min walk at 23:06'
       },
       {
-        id: 'cctv_elevator',
-        title: 'CCTV Blackout & Elevator Log',
-        shortTitle: 'CCTV & Elevator',
+        id: 'friend_elevator',
+        title: 'Argument, 1.5h Gap & Elevator Log',
+        shortTitle: 'Blackout & Elevator',
         location: 'Window Security Console',
-        time: '22:00–23:15',
+        time: 'Blackout',
         icon: 'terminal',
-        hotspot: { x: 0.28, y: 0.42, label: 'Security Console', zoom: 1.48 },
-        summary: 'An argument between the colleague and funder occurred during a CCTV blackout. Witnesses say Dr. Takahashi was missing for 1.5 hours, and the elevator moved 3F → 1F during that gap.',
-        detail: 'SYSTEM LOG [BLACKOUT]:\n> CCTV: MANUALLY DISABLED\n> ELEVATOR: 3RD FLOOR → 1ST FLOOR\n> GAP: ~90 MIN UNACCOUNTED (K. TAKAHASHI)',
+        hotspot: { x: 0.28, y: 0.42, label: 'Console & Logs', zoom: 1.48 },
+        summary: 'Colleague Dr. Kenji Takahashi repeatedly told the victim to stop his research and argued with the funder. He was missing from his study for 1.5 hours, and the elevator logged Floor 3 → Floor 1 during the CCTV blackout.',
+        detail: 'BLACKOUT AUDIT:\n> CCTV: MANUALLY DISABLED\n> ELEVATOR: FLOOR 3 → FLOOR 1\n> GAP: 1.5 HRS MISSING (K. TAKAHASHI)',
         boardPos: { x: 540, y: 70 },
-        boardSub: 'Blackout + 3F→1F elevator move'
+        boardSub: 'Argue + 1.5h gap + 3F→1F lift'
       },
       {
-        id: 'pointed_object',
-        title: 'Funder’s Pointed Object',
-        shortTitle: 'Pointed Object',
-        location: 'Bar Credenza',
-        time: '22:45',
-        icon: 'object',
-        hotspot: { x: 0.66, y: 0.43, label: 'Bar Credenza', zoom: 1.52 },
-        summary: 'The janitor reported a pointed object belonging to funder Elena Kurosawa that had not been there before — and admitted he moved it between rooms while cleaning.',
-        detail: 'JANITOR STATEMENT:\n> "That pointed object wasn’t there before tonight. I moved it between rooms before the police sealed the wing."',
-        boardPos: { x: 770, y: 70 },
-        boardSub: 'Elena’s item; moved by janitor'
-      },
-      {
-        id: 'lifted_print',
-        title: 'Lifted Fingerprint Trace',
-        shortTitle: 'Lifted Print',
-        location: 'Rain Sensor Sill / Terminal',
+        id: 'funder_trace',
+        title: 'Family Alibi & Lifted Fingerprint',
+        shortTitle: 'Console Fingerprint',
+        location: 'Workstation Sill',
         time: '23:11',
         icon: 'ledger',
         hotspot: { x: 0.52, y: 0.37, label: 'Workstation Trace', zoom: 1.5 },
-        summary: 'Workstation traces show Elena’s fingerprint had been lifted and reused across the building’s systems — casting colleague Dr. Takahashi as an accomplice in a false frame-up.',
-        detail: 'BIOMETRIC AUDIT:\n> PRINT: E. KUROSAWA (SYNTHETIC LIFT)\n> USED ON: Access, Climate & Lockout @ 23:11\n> NOTE: Too clean to be accidental.',
-        boardPos: { x: 80, y: 245 },
-        boardSub: 'Staged print used across systems'
+        summary: 'Funder Elena Kurosawa’s family backs her absence after press calls made her distance herself. Yet the console bears a fingerprint trace lifted from her object — planting the frame-up on Kenji as accomplice/culprit.',
+        detail: 'FORENSIC TRACE:\n> PRINT: E. KUROSAWA (LIFTED FROM OBJECT)\n> REUSED ACROSS: Building Systems @ 23:11\n> EFFECT: Frames colleague as accomplice.',
+        boardPos: { x: 770, y: 70 },
+        boardSub: 'Lifted print frames friend/funder'
       },
       {
-        id: 'mother_file',
+        id: 'pointed_object',
+        title: 'Janitor’s Pointed-Object Note',
+        shortTitle: 'Pointed Object',
+        location: 'Gaslamp Credenza',
+        time: '22:45',
+        icon: 'object',
+        hotspot: { x: 0.66, y: 0.43, label: 'Credenza Note', zoom: 1.52 },
+        summary: 'The janitor reported a pointed object belonging to funder Elena Kurosawa that had not been there before. It was later discovered to have been moved between rooms during the staging.',
+        detail: 'JANITOR NOTE:\n> "That pointed object wasn’t there before tonight. Someone moved it between rooms."',
+        boardPos: { x: 80, y: 245 },
+        boardSub: 'Funder’s item; moved between rooms'
+      },
+      {
+        id: 'mother_dossier',
         title: 'Sealed Experiment Dossier',
         shortTitle: 'Mother’s Dossier',
-        location: 'Victim’s Side Table',
+        location: 'Desk Beneath Gaslamp',
         time: 'Archive',
         icon: 'slate',
         hotspot: { x: 0.50, y: 0.65, label: 'Sealed Dossier', zoom: 1.52 },
-        summary: 'Hidden beneath Sato’s case notes: a buried government-protected file proving he illegally used the detective’s mother’s body for experiments — and escaped punishment.',
-        detail: 'CLASSIFIED [REDACT-09]:\n> SUBJECT: DETECTIVE’S MOTHER\n> LEAD: DR. A. SATO (IMMUNITY GRANTED)\n> STATUS: Never prosecuted.',
+        summary: 'A government-backed dossier proving the victim illegally used the detective’s mother’s body for experiments — and escaped punishment. Motive for revenge and justice.',
+        detail: 'CLASSIFIED ARCHIVE:\n> SUBJECT: DETECTIVE’S MOTHER\n> RESEARCHER: DR. A. SATO (PROTECTED)\n> OUTCOME: Zero prosecution.',
         boardPos: { x: 310, y: 245 },
-        boardSub: 'Sato used detective’s mother illegally'
+        boardSub: 'Victim used detective’s mother'
       },
       {
-        id: 'detective_charm',
-        title: 'Specially Made Charm',
-        shortTitle: 'Left-Behind Charm',
-        location: 'Under Rug by Lounge Lamp',
+        id: 'special_charm',
+        title: 'Specially Made Charm & Photo Match',
+        shortTitle: 'Special Charm',
+        location: 'Floorboard by Rug Edge',
         time: 'Reopened',
         icon: 'charm',
-        hotspot: { x: 0.36, y: 0.77, label: 'Rug Edge / Charm', zoom: 1.62 },
-        summary: 'A specially made charm left behind inside the room. The janitor — who had moved the pointed object between rooms — recognized it from a photo and reported it to the police.',
-        detail: 'EVIDENCE TAG // REOPENED CASE:\n> ITEM: CUSTOM ENGRAVED CHARM\n> MATCH: Confirmed from photograph\n> OWNER: THE DETECTIVE',
+        hotspot: { x: 0.36, y: 0.77, label: 'Dropped Charm', zoom: 1.62 },
+        summary: 'A specially made charm dropped inside the room. The janitor identified the detective from a photograph and called the police — the single mistake that unraveled the frame-up.',
+        detail: 'REOPENED REPORT:\n> ITEM: SPECIALLY MADE CHARM\n> WITNESS: JANITOR (PHOTO MATCH)\n> REPORTED TO: POLICE',
         boardPos: { x: 540, y: 245 },
-        boardSub: 'Janitor matched it to the detective'
+        boardSub: 'Janitor matched detective’s photo'
       },
       {
         id: 'recovery_device',
-        title: 'Offline Recovery Device',
+        title: 'Offline Lost-and-Recovery Device',
         shortTitle: 'Recovery Device',
-        location: 'Service Dumbwaiter',
+        location: 'Service Alcove',
         time: 'Pre-23:11',
         icon: 'fob',
         hotspot: { x: 0.74, y: 0.57, label: 'Service Alcove', zoom: 1.55 },
-        summary: 'An offline lost-and-recovery device disconnected from the main workstation. Unlike the wiped logs, it quietly recorded the detective’s true entry time.',
-        detail: 'OFFLINE CACHE [UNSYNCED]:\n> DEVICE: LOST-AND-RECOVERY MODULE\n> ENTRY LOGGED: LEAD DETECTIVE\n> TIME: BEFORE 23:11 ROOM LOCK',
+        summary: 'An offline lost-and-recovery device not linked to the workstation. While main logs were wiped after 23:11, this device quietly stored the detective’s true entry timing.',
+        detail: 'OFFLINE CACHE:\n> STATUS: DISCONNECTED FROM WORKSTATION\n> STORED ENTRY: THE DETECTIVE\n> TIMING: BEFORE 23:11 LOCK-IN',
         boardPos: { x: 770, y: 245 },
-        boardSub: 'Logged detective’s real entry time'
+        boardSub: 'Recorded detective’s real entry'
       }
     ],
 
-    /* Extra anchor nodes shown on the Evidence Board right away */
+    /* Extra anchor nodes on the Evidence Board */
     boardAnchors: [
       {
         id: 'ts_2306',
@@ -138,8 +138,8 @@
       {
         id: 'ts_2311',
         kind: 'timestamp',
-        title: '23:11 · Room Locked',
-        sub: 'Locked after Sato was already dead',
+        title: '23:11 · Lock-In',
+        sub: 'Room locked after victim died earlier',
         boardPos: { x: 350, y: 410 }
       },
       {
@@ -153,90 +153,89 @@
         id: 'suspect_kenji',
         kind: 'suspect',
         title: 'Dr. Kenji Takahashi',
-        sub: 'Colleague · Missing 1.5 hrs',
+        sub: 'Colleague · Missing 1.5h',
         boardPos: { x: 770, y: 410 }
       },
       {
         id: 'suspect_elena',
         kind: 'suspect',
         title: 'Elena Kurosawa',
-        sub: 'Funder · Backed by family alibi',
+        sub: 'Funder · Family backs absence',
         boardPos: { x: 960, y: 245 }
       },
       {
         id: 'suspect_detective',
         kind: 'suspect',
-        title: 'You (The Detective)',
-        sub: 'Investigator · Or the architect?',
+        title: 'The Detective (You)',
+        sub: 'Revenge & the frame-up architect',
         boardPos: { x: 960, y: 410 }
       }
     ],
 
-    /* Red-string deduction rules */
+    /* 3 primary red-string deductions + corroborating links */
     boardRules: [
       {
-        id: 'rule_frame',
-        pair: ['lifted_print', 'pointed_object'],
+        id: 'rule_planted_frame',
+        pair: ['funder_trace', 'pointed_object'],
         unlocks: {
-          id: 'ded_false_frame',
-          title: 'DEDUCTION: False Frame-Up',
-          sub: 'The lifted fingerprint and moved pointed object were staged to frame the funder and colleague.'
+          id: 'ded_planted_frame',
+          title: 'DEDUCTION: Planted Frame-Up',
+          sub: 'The lifted fingerprint and moved pointed object were deliberately staged to frame the friend and funder.'
         },
-        message: 'Breakthrough! Elena’s print was lifted and planted — the case against Kenji is a frame-up.'
+        message: 'Breakthrough! The lifted print and moved object prove the frame-up was planted.'
       },
       {
-        id: 'rule_timeline',
-        pair: ['cctv_elevator', 'recovery_device'],
+        id: 'rule_staged_timeline',
+        pair: ['oxygen_report', 'recovery_device'],
         unlocks: {
-          id: 'ded_true_timeline',
-          title: 'DEDUCTION: Impossible Entry',
-          sub: 'The offline recovery device proves the detective entered before the 23:11 lock during the CCTV blackout.'
+          id: 'ded_staged_timeline',
+          title: 'DEDUCTION: Staged 23:11 Lock-In',
+          sub: 'The victim died earlier; the offline recovery device recorded the detective’s true entry before 23:11.'
         },
-        message: 'Wait… the offline device recorded *your* entry time before 23:11.'
+        message: 'Timeline broken! The oxygen malfunction and 23:11 lock-in were staged after death.'
       },
       {
-        id: 'rule_mirror',
-        pair: ['detective_charm', 'mother_file'],
+        id: 'rule_mirror_truth',
+        pair: ['special_charm', 'mother_dossier'],
         unlocks: {
-          id: 'ded_self_verdict',
-          title: 'DEDUCTION: The Mirror Confession',
-          sub: 'Your specially made charm and your mother’s sealed dossier reveal motive, means, and presence.'
+          id: 'ded_mirror_truth',
+          title: 'DEDUCTION: The Detective’s Confession',
+          sub: 'The dropped charm and mother’s sealed dossier reveal your motive, presence, and betrayal of the room.'
         },
-        message: 'Sitting in your chair, the truth finally hits: you were the killer all along.'
+        message: 'In the lamplight, the mirror clears: the killer is you.'
       },
       {
         id: 'rule_mirror_alt',
-        pair: ['detective_charm', 'recovery_device'],
+        pair: ['special_charm', 'recovery_device'],
         unlocks: {
-          id: 'ded_self_verdict',
-          title: 'DEDUCTION: The Mirror Confession',
-          sub: 'Your specially made charm and the offline recovery device seal your presence at the scene.'
+          id: 'ded_mirror_truth',
+          title: 'DEDUCTION: The Detective’s Confession',
+          sub: 'The dropped charm (photo-matched by the janitor) and offline recovery device seal your entry.'
         },
-        message: 'The charm and recovery device leave no doubt — the killer is you.'
+        message: 'Charm + offline device leave no escape — the culprit is the detective.'
       },
       /* Corroborating links */
-      { pair: ['witness_2306', 'ts_2306'], message: 'Verified: Mara was spotted at 23:06 — a 5-minute walk to the room.' },
-      { pair: ['witness_2306', 'suspect_mara'], message: 'Contradiction flagged! Present the 23:06 Sighting to Mara.' },
-      { pair: ['cctv_elevator', 'suspect_kenji'], message: 'Contradiction flagged! Confront Kenji with the CCTV & Elevator log.' },
-      { pair: ['oxygen_rig', 'suspect_elena'], message: 'Equipment still tied to Elena — confront her about her absence claim.' },
-      { pair: ['lifted_print', 'ts_2311'], message: 'Verified: The room was locked after 23:11 using the lifted print.' },
-      { pair: ['detective_charm', 'suspect_detective'], message: 'The janitor matched that charm to a photo of yours.' },
-      { pair: ['mother_file', 'suspect_detective'], message: 'Revenge and justice — Dr. Sato escaped punishment for using your mother.' },
-      { pair: ['recovery_device', 'suspect_detective'], message: 'Disconnected from the workstation, it still remembered you.' },
-      { pair: ['oxygen_rig', 'lifted_print'], message: 'The staged malfunction and lifted print were designed to mislead.' },
-      { pair: ['pointed_object', 'detective_charm'], message: 'The janitor moved Elena’s object — and spotted your charm.' },
-      { pair: ['ded_false_frame', 'ded_self_verdict'], message: 'You used everyone’s schedules to frame them and walk away.' }
+      { pair: ['journalist_walk', 'ts_2306'], message: 'Verified: 23:06 walk undercuts Mara’s 23:11 call claim.' },
+      { pair: ['journalist_walk', 'suspect_mara'], message: 'Contradiction flagged! Present the 23:06 Walk to Mara.' },
+      { pair: ['friend_elevator', 'suspect_kenji'], message: 'Contradiction flagged! Confront Kenji with the 1.5h gap & elevator log.' },
+      { pair: ['funder_trace', 'ts_2311'], message: 'Verified: Lifted print used across systems at 23:11.' },
+      { pair: ['oxygen_report', 'suspect_elena'], message: 'Equipment tied to Elena — challenge her family alibi.' },
+      { pair: ['pointed_object', 'special_charm'], message: 'The janitor reported the pointed object and matched your charm from a photo.' },
+      { pair: ['special_charm', 'suspect_detective'], message: 'Direct match: the specially made charm belongs to the detective.' },
+      { pair: ['recovery_device', 'suspect_detective'], message: 'The unlinked device stored the detective’s entry time.' },
+      { pair: ['mother_dossier', 'suspect_detective'], message: 'Motive confirmed: government-backed experiments on the detective’s mother.' },
+      { pair: ['friend_elevator', 'funder_trace'], message: 'CCTV blackout masked the planted fingerprint trace.' }
     ],
 
-    /* Suspects & Branching Interrogation Trees */
+    /* Interrogations */
     suspects: [
       {
         id: 'mara',
         name: 'Mara Vance',
-        role: 'Journalist · Fired After False Reports',
-        shortAlibi: 'Claims the doctor called her at 23:11',
+        role: 'Journalist · Fired for "False Reports"',
+        shortAlibi: 'Claims the victim called her at 23:11',
         moodDefault: 'calm',
-        accent: '#38e8ff',
+        accent: '#d99b43',
         statements: [
           {
             id: 'mara_alibi',
@@ -244,29 +243,29 @@
             speaker: 'MARA VANCE',
             mood: 'calm',
             lines: [
-              'Yes, I kept interviewing him after my network fired me for false reports. He allegedly asked them to ruin me after those patient deaths.',
-              'But I didn’t sneak in there. The doctor called me himself at 23:11 — that’s why I was still anywhere near this building.'
+              'They fired me for "false reports" after I interviewed him about the patient deaths. I kept interviewing him anyway.',
+              'I swear I only lingered because he called me at 23:11. I never approached his room earlier.'
             ],
             contradiction: {
-              clueIds: ['witness_2306'],
+              clueIds: ['journalist_walk'],
               resultMood: 'defensive',
               stampText: 'CONTRADICTION!',
-              stampSub: 'SPOTTED WALKING AT 23:06',
+              stampSub: '23:06 WALK · 5-MINUTE ROUTE',
               lines: [
-                'Fine! Staff saw me at the entrance, and a witness spotted me walking toward his room at 23:06 — a five-minute walk.',
-                'I lied about the 23:11 call because I didn’t want to look guilty. But when I got near the door, the room was already eerily silent.'
+                'All right! Staff saw me at the entrance, and a witness saw me walking toward his room at 23:06 — a five-minute walk.',
+                'I lied about the 23:11 call out of panic. By the time I drew near, everything inside was already dead quiet.'
               ],
-              unlockNote: 'Mara admits lying about the 23:11 call after being spotted walking toward the room at 23:06.'
+              unlockNote: 'Mara admits her 23:11 call claim was false after the 23:06 sighting and entrance log.'
             }
           },
           {
             id: 'mara_articles',
-            label: 'Her Articles',
+            label: 'Published Schedules',
             speaker: 'MARA VANCE',
             mood: 'calm',
             lines: [
-              'I published every timetable, every clinic schedule, every death cluster I could verify.',
-              'Someone who read my articles closely would know exactly where everyone was supposed to be tonight.'
+              'My articles printed everyone’s schedules and the clinic’s routines in plain ink.',
+              'Anyone reading my notes could have timed a blackout and a lock-in down to the minute.'
             ]
           }
         ]
@@ -274,51 +273,51 @@
       {
         id: 'kenji',
         name: 'Dr. Kenji Takahashi',
-        role: 'Colleague & Friend · Same Field',
-        shortAlibi: 'Claims he stayed in his study for hours',
+        role: 'Colleague & Friend · Medical Field',
+        shortAlibi: 'Claims he stayed inside his study',
         moodDefault: 'calm',
-        accent: '#f5a64b',
+        accent: '#c49a52',
         statements: [
           {
             id: 'kenji_alibi',
-            label: 'Study Alibi',
+            label: 'Missing 1.5 Hours',
             speaker: 'DR. KENJI TAKAHASHI',
             mood: 'calm',
             lines: [
-              'Our relationship was strained after the deaths. I urged him repeatedly to stop his research — he wouldn’t listen.',
-              'Still, I was inside my study for a long time tonight. I never went down to his wing during the evening.'
+              'I repeatedly begged him to stop his research after the patient deaths. Yes, I argued with the funder.',
+              'Still, I kept to my study all evening. I did not wander the corridors during the blackout.'
             ],
             contradiction: {
-              clueIds: ['cctv_elevator'],
+              clueIds: ['friend_elevator'],
               resultMood: 'defensive',
               stampText: 'ALIBI CRACKED!',
-              stampSub: 'MISSING 1.5 HRS · 3F → 1F',
+              stampSub: '1.5H GAP · FLOOR 3 → FLOOR 1',
               lines: [
-                'All right, I wasn’t in my study! I was gone for an hour and a half — and I argued with the funder during the CCTV blackout.',
-                'Yes, the elevator moved from the third floor to the first floor in that gap. I was angry, Detective, NOT a killer!'
+                'Fine — I was missing from my study for an hour and a half! And the elevator did drop from Floor 3 to Floor 1 during the blackout.',
+                'I argued with Elena and left in anger. I did NOT tamper with the oxygen valve or lift her fingerprint!'
               ],
-              unlockNote: 'Kenji admits a 1.5-hour absence, an argument with Elena during the CCTV blackout, and the 3F→1F elevator trip.'
+              unlockNote: 'Kenji admits the 1.5-hour gap, argument with Elena, and 3F→1F elevator trip during the blackout.'
             }
           },
           {
             id: 'kenji_frame',
-            label: 'Accomplice Accusation',
+            label: 'Planted Frame-Up',
             speaker: 'DR. KENJI TAKAHASHI',
             mood: 'defensive',
             lines: [
-              'The workstation traces make me look like Elena’s accomplice in some elaborate plot.',
-              'Look closer at how those fingerprints were used across the building’s systems. That wasn’t us — we were set up.'
+              'The console trace makes me look like the accomplice — or the killer.',
+              'Look at the fingerprint lifted from Elena’s object. I never touched those systems.'
             ],
             contradiction: {
-              clueIds: ['lifted_print', 'ded_false_frame'],
+              clueIds: ['funder_trace', 'ded_planted_frame'],
               resultMood: 'cornered',
               stampText: 'FRAME-UP EXPOSED!',
-              stampSub: 'STAGED BIOMETRIC TRACE',
+              stampSub: 'LIFTED PRINT PLANTED',
               lines: [
-                'Thank God someone finally sees it! Her fingerprint was lifted and replayed across the systems to make it look like we worked together.',
-                'Wait… if neither of us disabled the CCTV or locked the room after 23:11, who knew both our schedules well enough to stage this?'
+                'It was lifted and planted across the building’s workstation to pin this on me!',
+                'If I’m being framed with someone else’s object… then the real killer is standing right inside this room.'
               ],
-              unlockNote: 'Kenji realizes the lifted fingerprint was planted to cast him as an accomplice in a false frame-up.'
+              unlockNote: 'Kenji proves the lifted fingerprint was planted to frame him as the accomplice/culprit.'
             }
           }
         ]
@@ -326,122 +325,122 @@
       {
         id: 'elena',
         name: 'Elena Kurosawa',
-        role: 'Funder · Former Backer',
-        shortAlibi: 'Claims she was not there at all',
+        role: 'Funder · Former Benefactor',
+        shortAlibi: 'Family backs her absence',
         moodDefault: 'calm',
-        accent: '#ff3b5c',
+        accent: '#b33939',
         statements: [
           {
             id: 'elena_alibi',
-            label: 'Not There Claim',
+            label: 'Family Alibi',
             speaker: 'ELENA KUROSAWA',
             mood: 'calm',
             lines: [
-              'I funded him before, yes — until reporters started calling me about dead patients. I grew distant immediately.',
-              'Ask my family. I was not there tonight at all. I have nothing to do with that room.'
+              'I distanced myself the moment reporters started calling me about the deaths. My family backs my absence completely.',
+              'I was not inside this building tonight.'
             ],
             contradiction: {
-              clueIds: ['oxygen_rig', 'pointed_object'],
+              clueIds: ['oxygen_report', 'pointed_object'],
               resultMood: 'cornered',
               stampText: 'CONTRADICTION!',
-              stampSub: 'EQUIPMENT & OBJECT LINKED',
+              stampSub: 'EQUIPMENT & OBJECT TIED',
               lines: [
-                'The oxygen equipment is still registered under my foundation, yes — and fine, the janitor found a pointed object of mine that wasn’t there before!',
-                'I didn’t rig the valve! And I certainly didn’t leave my fingerprint on every workstation terminal in the building!'
+                'Yes, the oxygen equipment still bears my registry, and the janitor reported a pointed object of mine that had never been there before!',
+                'Someone *moved* that object between rooms and lifted my print from it. I didn’t kill him — ask the janitor what else he found!'
               ],
-              unlockNote: 'Elena is tied to the oxygen equipment and pointed object, yet insists someone lifted her fingerprint to frame her.'
+              unlockNote: 'Elena is tied to the oxygen equipment and pointed object, insisting it was moved and used to frame her and Kenji.'
             }
           },
           {
-            id: 'elena_janitor',
-            label: 'The Janitor’s Report',
+            id: 'elena_charm',
+            label: 'The Janitor’s Photo Match',
             speaker: 'ELENA KUROSAWA',
             mood: 'defensive',
             lines: [
-              'Wait — talk to the janitor again. He moved my pointed object between rooms while cleaning.',
-              'He also mentioned something else lying in the room… a specially made charm he swears he recognized from a photograph.'
+              'The janitor found a specially made charm dropped beside the rug. He identified its owner from a photograph and called the police.',
+              'And there’s an offline lost-and-recovery device unlinked from the workstation… it still holds the true entry time.'
             ]
           }
         ]
       }
     ],
 
-    /* Act III Final Accusation options */
     accuseExtraSuspects: [
       {
         id: 'detective',
-        name: 'You (The Detective)',
-        role: 'Lead Investigator · Seeking Revenge'
+        name: 'The Detective (You)',
+        role: 'Lead Investigator · Seeking Justice for Your Mother'
       }
     ],
 
     accuseMethods: [
       {
-        id: 'self_orchestrated',
-        title: 'Staged Malfunction & Lifted Print',
-        desc: 'Disabled CCTV, killed the doctor earlier, planted Elena’s lifted print, and locked the room after 23:11.',
+        id: 'self_frame_up',
+        title: 'Disabled CCTV, Rigged Oxygen & Frame-Up',
+        desc: 'Used reporter’s articles & schedules, killed victim earlier, moved pointed object, planted lifted print, locked room after 23:11.',
         correct: true
       },
       {
         id: 'oxygen_accident',
         title: 'Accidental Oxygen Malfunction',
-        desc: 'The room’s oxygen equipment failed on its own at 23:15.',
+        desc: 'The medical oxygen line failed naturally at 23:15.',
         correct: false
       },
       {
-        id: 'funder_colleague_plot',
-        title: 'Funder & Colleague Conspiracy',
-        desc: 'Elena and Kenji jointly disabled CCTV and rigged the oxygen system.',
+        id: 'friend_accomplice',
+        title: 'Colleague & Funder Conspiracy',
+        desc: 'Dr. Takahashi and Elena jointly rigged the room during the blackout.',
         correct: false
       },
       {
-        id: 'journalist_revenge',
+        id: 'reporter_attack',
         title: 'Journalist Retaliation',
-        desc: 'Mara slipped in at 23:06 to kill the doctor for ruining her career.',
+        desc: 'Mara entered at 23:06 to retaliate for her firing.',
         correct: false
       }
     ],
 
-    /* Smart context-aware hint ladder */
     hints: [
-      { condition: (s) => s.foundClues.length < 4, text: 'Sweep the room: inspect the Oxygen Valve, Corridor Entrance, Security Console, and Bar Credenza.' },
-      { condition: (s) => !s.foundClues.includes('detective_charm'), text: 'Check low near the rug edge by the floor lamp — there is a specially made charm left behind.' },
-      { condition: (s) => !s.foundClues.includes('recovery_device'), text: 'Check the Service Alcove (dumbwaiter) for the offline lost-and-recovery device.' },
-      { condition: (s) => !s.deductions.includes('ded_false_frame'), text: 'On the Evidence Board, link the Lifted Print and the Pointed Object to expose the false frame-up.' },
-      { condition: (s) => !s.deductions.includes('ded_self_verdict'), text: 'Connect the Left-Behind Charm with Mother’s Dossier (or the Recovery Device) on the Evidence Board.' },
-      { condition: (s) => !s.cracked.includes('mara_alibi'), text: 'Challenge Mara’s "23:11 Call Claim" with the 23:06 Sighting.' },
-      { condition: (s) => !s.cracked.includes('kenji_alibi'), text: 'Challenge Kenji’s "Study Alibi" with the CCTV & Elevator log.' },
-      { condition: () => true, text: 'In Act III (Accuse), look past the suspects: name Yourself (The Detective), choose "Staged Malfunction & Lifted Print", and cite the Charm, Recovery Device, or Mirror Confession.' }
+      { condition: (s) => s.foundClues.length < 4, text: 'Sweep the foggy study: inspect the Oxygen Valve, Corridor Door, Console & Logs, and Workstation Trace.' },
+      { condition: (s) => !s.foundClues.includes('special_charm'), text: 'Check low near the rug edge for the dropped, specially made charm.' },
+      { condition: (s) => !s.foundClues.includes('recovery_device'), text: 'Inspect the Service Alcove for the offline lost-and-recovery device.' },
+      { condition: (s) => !s.deductions.includes('ded_planted_frame'), text: 'On the Evidence Board, connect Console Fingerprint and Pointed Object to uncover the Planted Frame-Up.' },
+      { condition: (s) => !s.deductions.includes('ded_mirror_truth'), text: 'Connect Special Charm with Mother’s Dossier (or Recovery Device) on the Evidence Board.' },
+      { condition: (s) => !s.cracked.includes('mara_alibi'), text: 'Challenge Mara’s 23:11 Call Claim using the 23:06 Walk Sighting.' },
+      { condition: (s) => !s.cracked.includes('kenji_alibi'), text: 'Challenge Kenji’s Missing 1.5 Hours statement with the Blackout & Elevator log.' },
+      { condition: () => true, text: 'In Act III, accuse The Detective (You) with "Disabled CCTV, Rigged Oxygen & Frame-Up" and cite the Special Charm or Offline Recovery Device.' }
     ],
 
-    /* Endings */
     endings: {
       true: {
         kind: 'ending-true',
-        badge: 'TRUE CONFESSION',
-        title: 'The Detective in the Chair',
-        suspectId: 'detective',
+        badge: 'CASE SEALED · TRUE CONVICTION',
+        title: 'The Empty Chair',
+        suspectId: 'empty_chair',
         mood: 'cornered',
-        text: 'Days later, sitting alone in your chair, the pieces finally lock into place: you were the killer. Using Mara’s articles and everyone’s schedules, you disabled the CCTV, rigged the oxygen malfunction, planted Elena’s lifted fingerprint to frame Kenji, and locked the room after 23:11 — though Dr. Sato had already been dead much longer. When a friend warned you the case had reopened over the charm the janitor recognized and the offline recovery device that recorded your entry, you reached for your gun in the quiet rain — choosing to end your own life to protect the others involved and bury the remaining evidence.',
-        twist: 'TRUTH REVEALED: Motive was revenge and justice after the doctor illegally used your mother’s body for experiments under government protection and escaped punishment.'
+        text: 'Using the journalist’s articles and everyone’s schedules, you disabled CCTV, rigged the oxygen malfunction, timed the lock-in after 23:11, moved the pointed object between rooms, and planted the frame-up on your friend — all for revenge and justice after the victim illegally used your mother’s body in government-backed experiments. In the end, the dropped charm matched by the janitor and the offline recovery device unmasked you.',
+        epilogue: 'A friend’s hushed warning arrives by night: the case has been reopened and the evidence is surfacing. The gaslamp burns down to amber ash over an empty chair, a folded final note, and a single distant sound fading into the fog.',
+        twist: 'CASE SEALED: The truth rests beneath the silence — protecting the others involved while the remaining evidence fades with the night.'
       },
       frame: {
         kind: 'ending-frame',
-        badge: 'FALSE FRAME-UP',
-        title: 'Wrongful Conviction',
+        badge: 'FRAME-UP',
+        title: 'The Friend Takes the Fall',
         suspectId: 'kenji',
         mood: 'defensive',
-        text: 'The warrant seals a lie. The journalist, colleague, or funder takes the fall based on staged traces and convenient contradictions — while the lifted fingerprint and moved pointed object hide the real architect. Days later, the janitor recognizes a specially made charm from a photo and the offline recovery device surfaces anyway.',
-        twist: 'MISSED TRUTH: The colleague was cast as an accomplice in a false frame-up. Re-examine the charm, your mother’s sealed dossier, and the offline recovery device.'
+        text: 'Your warrant seals a wrongful conviction against Dr. Kenji Takahashi — or another innocent caught in the staged web. For a moment, the lifted fingerprint and moved pointed object hold together. Yet days later, the janitor recognizes a specially made charm from a photo and the offline recovery device quietly reveals the true entry timing.',
+        epilogue: '',
+        twist: 'MISSED TRUTH: The colleague was framed. Return to the Board to connect the lifted print with the moved object, then pair the charm with the offline recovery device.'
       },
       cold: {
         kind: 'ending-cold',
         badge: 'COLD CASE',
-        title: 'Reopened After 23:15',
+        title: 'Buried in the Fog',
         suspectId: 'detective',
         mood: 'calm',
-        text: 'The case stalls as an unexplained oxygen malfunction in a locked room. For a few quiet days, it looks like the truth will stay buried behind the CCTV blackout. Yet down in evidence storage, an offline lost-and-recovery device and a specially made charm wait for someone to look closer.',
-        twist: 'UNRESOLVED: To unlock the True Confession, connect the charm with the sealed dossier or recovery device and confront the killer in Act III.'
+        text: 'Without unbreakable proof — or credibility to hold the inquiry — Case VN-1897-04 is shelved as an unresolved oxygen malfunction. Fog rolls back over the cobblestones, leaving the reopened charm report and offline recovery device waiting in the archive.',
+        epilogue: '',
+        twist: 'UNRESOLVED: To reach True Conviction, present the Special Charm or Offline Recovery Device and accuse the true architect.'
       }
     }
   };

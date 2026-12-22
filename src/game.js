@@ -333,7 +333,7 @@
     $('inspect-meta').textContent = `${clue.location} · ${clue.time}`;
     $('inspect-summary').textContent = clue.summary;
     $('inspect-detail').innerText = clue.detail;
-    $('inspect-visual').innerHTML = window.Portraits.clueIcon(clue.icon);
+    $('inspect-visual').innerHTML = window.Portraits.clueAsset(clue.id, clue.icon);
     $('inspect-status').textContent = isNew
       ? `Added to Case File & Evidence Board (${state.foundClues.length}/${DATA.clues.length})`
       : 'Already logged in your Case File';
@@ -439,7 +439,7 @@
       card.type = 'button';
       card.className = `suspect-card${s.id === state.activeSuspectId ? ' active' : ''}`;
       card.innerHTML = `
-        <div class="suspect-thumb">${window.Portraits.render(s.id, mood)}</div>
+        <div class="suspect-thumb">${window.Portraits.renderAsset(s.id, mood)}</div>
         <div>
           <div class="suspect-card-name">${s.name}</div>
           <div class="suspect-card-role">${s.shortAlibi}</div>
@@ -466,7 +466,7 @@
       : (state.suspectMoodOverride[suspect.id] || statement.mood || suspect.moodDefault);
 
     // Portrait + mood backdrop
-    $('portrait-frame').innerHTML = window.Portraits.render(suspect.id, activeMood);
+    $('portrait-frame').innerHTML = window.Portraits.renderAsset(suspect.id, activeMood);
     $('portrait-backdrop').className = `portrait-backdrop mood-${activeMood}`;
     $('portrait-mood-chip').textContent = activeMood.toUpperCase();
 
@@ -712,19 +712,18 @@
     const rightSuspect = state.accuseSuspectId === 'detective';
     const methodObj = DATA.accuseMethods.find((m) => m.id === state.accuseMethodId);
     const rightMethod = Boolean(methodObj && methodObj.correct);
-    const strongProof = ['ded_self_verdict', 'ded_true_timeline', 'detective_charm', 'recovery_device', 'mother_file'].includes(state.accuseProofId);
+    const strongProof = ['ded_mirror_truth', 'ded_staged_timeline', 'special_charm', 'recovery_device', 'mother_dossier'].includes(state.accuseProofId);
 
     if (rightSuspect && rightMethod && strongProof) {
       showEnding('true', 'verdict');
     } else if (!rightSuspect) {
       showEnding('frame', 'wrong_suspect');
     } else {
-      // Right suspect, wrong method or weak proof -> Cold Case
       showEnding('cold', 'insufficient_proof');
     }
   }
 
-  /* ---------------- Ending & Scorecard ---------------- */
+  /* ---------------- Ending & Somber Epilogue Scorecard ---------------- */
   function showEnding(endingKey, reason = '') {
     state.endingTriggered = true;
     stopTimer();
@@ -736,6 +735,13 @@
     $('ending-type').textContent = end.badge;
     $('ending-title').textContent = end.title;
     $('ending-text').textContent = end.text;
+    const epEl = $('ending-epilogue-note');
+    if (end.epilogue) {
+      epEl.textContent = end.epilogue;
+      epEl.classList.remove('hidden');
+    } else {
+      epEl.classList.add('hidden');
+    }
     $('ending-twist-box').textContent = end.twist;
     $('ending-portrait').innerHTML = window.Portraits.render(end.suspectId, end.mood);
 
@@ -751,13 +757,16 @@
     }
     $('ending-rank').textContent = rank;
 
+    const totalContras = getTotalContradictions();
+    const missedContras = Math.max(0, totalContras - state.cracked.length);
     const mins = Math.floor(state.elapsedSeconds / 60);
     const secs = String(state.elapsedSeconds % 60).padStart(2, '0');
     $('scorecard-grid').innerHTML = `
       <div class="score-tile"><div class="score-tile-val">${state.credibility}</div><div class="score-tile-lbl">Credibility</div></div>
-      <div class="score-tile"><div class="score-tile-val">${state.foundClues.length}/${DATA.clues.length}</div><div class="score-tile-lbl">Clues Found</div></div>
+      <div class="score-tile"><div class="score-tile-val">${state.foundClues.length}/${DATA.clues.length}</div><div class="score-tile-lbl">Clues</div></div>
       <div class="score-tile"><div class="score-tile-val">${state.deductions.length}/${getTotalDeductions()}</div><div class="score-tile-lbl">Deductions</div></div>
-      <div class="score-tile"><div class="score-tile-val">${state.cracked.length}/${getTotalContradictions()}</div><div class="score-tile-lbl">Alibis Broken</div></div>
+      <div class="score-tile"><div class="score-tile-val">${state.cracked.length}/${totalContras}</div><div class="score-tile-lbl">Broken</div></div>
+      <div class="score-tile"><div class="score-tile-val">${missedContras}</div><div class="score-tile-lbl">Missed</div></div>
       <div class="score-tile"><div class="score-tile-val">${mins}:${secs}</div><div class="score-tile-lbl">Time</div></div>
     `;
 
@@ -936,11 +945,11 @@
         state.foundClues = DATA.clues.map((c) => c.id);
         scene.setFoundClues(state.foundClues);
       }
-      if (!state.deductions.includes('ded_self_verdict')) {
-        state.deductions.push('ded_false_frame', 'ded_self_verdict');
+      if (!state.deductions.includes('ded_mirror_truth')) {
+        state.deductions.push('ded_planted_frame', 'ded_mirror_truth');
         state.deductionNotes.push(
-          { id: 'ded_false_frame', title: 'DEDUCTION: False Frame-Up', sub: 'Lifted print & moved object staged to frame the colleague.' },
-          { id: 'ded_self_verdict', title: 'DEDUCTION: The Mirror Confession', sub: 'Charm, mother’s dossier, and offline device expose the detective.' }
+          { id: 'ded_planted_frame', title: 'DEDUCTION: Planted Frame-Up', sub: 'Lifted print & moved object staged to frame the friend.' },
+          { id: 'ded_mirror_truth', title: 'DEDUCTION: The Detective’s Confession', sub: 'Special charm, mother’s dossier, and offline device expose the detective.' }
         );
       }
       updateHUD();
