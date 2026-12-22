@@ -20,10 +20,10 @@
       this.lastTime = performance.now();
       this.elapsed = 0;
 
-      // Optional local scene backdrop image
+      // Optional local scene backdrop image (tries .jpg, .png, then .webp)
       this.bgImage = null;
       this.bgLoaded = false;
-      this._tryLoadBackdrop('assets/scenes/room.webp');
+      this._tryLoadBackdrop(['assets/scenes/room.jpg', 'assets/scenes/room.png', 'assets/scenes/room.webp']);
 
       // Camera state
       this.cam = { x: 0.5, y: 0.5, zoom: 1 };
@@ -47,16 +47,22 @@
       this._start();
     }
 
-    _tryLoadBackdrop(src) {
-      const img = new Image();
-      img.onload = () => {
-        this.bgImage = img;
-        this.bgLoaded = true;
+    _tryLoadBackdrop(sources) {
+      const list = Array.isArray(sources) ? sources : [sources];
+      const attempt = (idx) => {
+        if (idx >= list.length) {
+          this.bgLoaded = false;
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          this.bgImage = img;
+          this.bgLoaded = true;
+        };
+        img.onerror = () => attempt(idx + 1);
+        img.src = list[idx];
       };
-      img.onerror = () => {
-        this.bgLoaded = false;
-      };
-      img.src = src;
+      attempt(0);
     }
 
     _buildVictorianSkyline() {
@@ -291,13 +297,22 @@
       ctx.translate(-this.cam.x * w, -this.cam.y * h);
 
       if (this.bgLoaded && this.bgImage) {
-        // Optional custom local backdrop image (assets/scenes/room.webp)
-        const scale = Math.max(w / this.bgImage.width, h / this.bgImage.height);
+        // Painted Victorian noir backdrop with subtle overscan so parallax never shows edges
+        const pad = 1.08;
+        const scale = Math.max((w * pad) / this.bgImage.width, (h * pad) / this.bgImage.height);
         const iw = this.bgImage.width * scale;
         const ih = this.bgImage.height * scale;
         ctx.drawImage(this.bgImage, (w - iw) * 0.5, (h - ih) * 0.5, iw, ih);
-        this._drawMist(ctx, w, h, px * 0.5);
+        this._drawRain(ctx, w, h, this.rainFar, '#dfd4be', 0.32);
+        this._drawMist(ctx, w, h, px * 0.45, 0.85);
         this._drawMotes(ctx, w, h);
+        // Subtle warm atmospheric gaslamp breathing bloom
+        const flick = 0.08 + 0.03 * Math.sin(this.elapsed * 3.8);
+        const bloom = ctx.createRadialGradient(w * 0.5, h * 0.42, 30, w * 0.5, h * 0.42, w * 0.55);
+        bloom.addColorStop(0, `rgba(240, 186, 101, ${flick})`);
+        bloom.addColorStop(1, 'rgba(12, 10, 8, 0.25)');
+        ctx.fillStyle = bloom;
+        ctx.fillRect(-w * 0.2, -h * 0.2, w * 1.4, h * 1.4);
         ctx.restore();
         return;
       }

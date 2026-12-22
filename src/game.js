@@ -743,7 +743,7 @@
       epEl.classList.add('hidden');
     }
     $('ending-twist-box').textContent = end.twist;
-    $('ending-portrait').innerHTML = window.Portraits.render(end.suspectId, end.mood);
+    $('ending-portrait').innerHTML = window.Portraits.renderAsset(end.suspectId, end.mood);
 
     // Compute Rank
     let rank = 'C';

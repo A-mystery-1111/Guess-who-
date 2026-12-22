@@ -72,7 +72,6 @@ html, body {
   width: 100%;
   height: 100%;
   display: block;
-  filter: sepia(0.18) contrast(1.04);
 }
 
 .grain-overlay {
@@ -493,21 +492,21 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 45%, rgba(28, 22, 16, 0.24) 0%, rgba(10, 8, 6, 0.84) 100%);
-  backdrop-filter: blur(2px);
+  background: radial-gradient(circle at 50% 45%, rgba(12, 10, 8, 0.10) 0%, rgba(10, 8, 6, 0.56) 100%);
 }
 
 .title-card {
-  max-width: 660px;
+  max-width: 640px;
   width: 100%;
-  padding: 42px 46px;
+  padding: 36px 42px;
   border-radius: 10px;
-  background: linear-gradient(160deg, rgba(22, 17, 13, 0.92), rgba(12, 9, 7, 0.96));
+  background: linear-gradient(160deg, rgba(16, 13, 10, 0.78), rgba(10, 8, 6, 0.84));
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(240, 186, 101, 0.08);
   text-align: center;
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(6px);
 }
 
 .title-card::before {
@@ -1069,8 +1068,18 @@ html, body {
 .portrait-frame img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.78)) sepia(0.16);
+  object-fit: cover;
+  object-position: top center;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.82)) contrast(1.05);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+.portrait-frame img.img-mood-defensive {
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85)) contrast(1.1) saturate(0.92) sepia(0.22);
+  transform: scale(1.03);
+}
+.portrait-frame img.img-mood-cornered {
+  filter: drop-shadow(0 18px 34px rgba(120, 20, 20, 0.5)) contrast(1.18) brightness(0.9) saturate(1.15);
+  transform: scale(1.07);
 }
 
 .portrait-mood-chip {

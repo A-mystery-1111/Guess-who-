@@ -340,7 +340,10 @@
     },
     renderAsset(suspectId, mood = 'calm') {
       const svg = this.render(suspectId, mood);
-      return renderWithFallback(`assets/portraits/${suspectId}_${mood}.webp`, svg, `${suspectId} (${mood})`);
+      const encodedFallback = encodeURIComponent(svg);
+      const moodClass = mood === 'cornered' ? 'img-mood-cornered' : mood === 'defensive' ? 'img-mood-defensive' : 'img-mood-calm';
+      // Try shared .jpg -> mood .jpg -> shared .png -> mood .webp -> inline SVG fallback
+      return `<img class="portrait-img ${moodClass}" src="assets/portraits/${suspectId}.jpg" alt="${suspectId} (${mood})" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='assets/portraits/${suspectId}_${mood}.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='assets/portraits/${suspectId}.png';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='assets/portraits/${suspectId}_${mood}.webp';}else{this.onerror=null;this.parentNode.innerHTML=decodeURIComponent('${encodedFallback}');}" />`;
     },
     clueIcon: renderClueIcon,
     clueAsset(clueId, icon) {
