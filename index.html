@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLASS RAIN — Neo-Tokyo Noir Detective</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Ambient 2.5D Scene Layer (always alive behind overlays) -->
+    <canvas id="scene-canvas" aria-label="Locked penthouse lounge during a coastal storm"></canvas>
+    <div id="grain-overlay" class="grain-overlay" aria-hidden="true"></div>
+    <div id="vignette-overlay" class="vignette-overlay" aria-hidden="true"></div>
+    <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+    <!-- Interactive Hotspot Markers projected over the 2.5D canvas -->
+    <div id="hotspot-layer" class="hotspot-layer" role="region" aria-label="Scene hotspots"></div>
+
+    <!-- Minimal Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="brand-mark">
+          <span class="brand-dot"></span>
+          <span class="brand-title">GLASS RAIN</span>
+        </div>
+        <div class="act-pills" id="act-indicator" role="tablist" aria-label="Investigation Acts">
+          <button class="act-pill active" data-view="scene" id="tab-scene" title="Shortcut: 1">
+            <span class="pill-num">I</span>
+            <span class="pill-label">Sweep</span>
+            <span class="pill-count" id="clue-count-badge">0/8</span>
+          </button>
+          <button class="act-pill" data-view="board" id="tab-board" title="Shortcut: 2">
+            <span class="pill-num">II</span>
+            <span class="pill-label">Board</span>
+            <span class="pill-count" id="deduction-count-badge">0/3</span>
+          </button>
+          <button class="act-pill" data-view="interrogate" id="tab-interrogate" title="Shortcut: 3">
+            <span class="pill-num">II</span>
+            <span class="pill-label">Suspects</span>
+            <span class="pill-count" id="contradiction-count-badge">0/4</span>
+          </button>
+          <button class="act-pill accuse-pill" data-view="accuse" id="tab-accuse" title="Shortcut: 4">
+            <span class="pill-num">III</span>
+            <span class="pill-label">Accuse</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="cred-meter" title="Investigation Credibility — drops on wrong accusations or forced guesses">
+          <span class="hud-meta-label">CRED</span>
+          <div class="cred-bar-track">
+            <div class="cred-bar-fill" id="cred-bar-fill" style="width: 100%"></div>
+          </div>
+          <span class="cred-value" id="cred-value">100</span>
+        </div>
+        <div class="timer-chip" id="timer-chip" title="Elapsed time">00:00</div>
+        <button class="icon-btn" id="btn-hint" title="Hint (H)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/>
+          </svg>
+          <span>Hint</span>
+        </button>
+        <button class="icon-btn" id="btn-casefile" title="Case File (Tab)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7h5l2 2h11v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+          </svg>
+          <span>File</span>
+        </button>
+        <button class="icon-btn" id="btn-mute" title="Toggle Sound (M)" aria-pressed="false">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button class="icon-btn danger-hover" id="btn-reset" title="Reset Case">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Intro / Title Overlay -->
+    <section id="title-screen" class="title-screen">
+      <div class="title-card">
+        <div class="case-tag">CASE FILE // NT-2091-04 · LOCKED PENTHOUSE</div>
+        <h1 class="title-logo">GLASS <span class="title-accent">RAIN</span></h1>
+        <p class="title-premise">
+          23:15. A coastal squall drowns Neo-Tokyo. AI ethicist <strong>Dr. Aris Sato</strong> lies dead inside a sealed penthouse lounge. The smart-glass logs were wiped four minutes before the alarm. Every guest has a clean alibi.
+        </p>
+        <div class="title-meta">
+          <span>3 Acts · 5–8 min</span>
+          <span class="meta-sep">•</span>
+          <span>8 Clues · 3 Suspects · 3 Endings</span>
+          <span class="meta-sep">•</span>
+          <span>Zero External Assets</span>
+        </div>
+        <div class="title-actions">
+          <button id="btn-start" class="btn-primary btn-glow">
+            <span>Enter Penthouse</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <button id="btn-start-muted" class="btn-ghost">Start Muted</button>
+        </div>
+      </div>
+      <div class="title-footer-hint">Best experienced with sound on · Mouse & Keyboard supported</div>
+    </section>
+
+    <!-- Act Banner Toast -->
+    <div id="act-banner" class="act-banner hidden" aria-live="polite">
+      <div class="act-banner-sub" id="act-banner-sub">ACT I</div>
+      <div class="act-banner-title" id="act-banner-title">CLUE SWEEP</div>
+    </div>
+
+    <!-- Bottom Scene Objective / Hint Strip -->
+    <div id="scene-prompt" class="scene-prompt hidden">
+      <div class="prompt-dot"></div>
+      <span id="scene-prompt-text">Inspect glowing hotspots around the penthouse lounge to recover wiped evidence.</span>
+      <button id="btn-scene-next" class="btn-inline hidden">Open Evidence Board →</button>
+    </div>
+
+    <!-- Clue Inspection Popover (camera zooms in behind it) -->
+    <aside id="inspect-modal" class="inspect-modal hidden" role="dialog" aria-labelledby="inspect-title">
+      <div class="inspect-header">
+        <span class="inspect-tag" id="inspect-tag">EVIDENCE RECOVERED</span>
+        <button class="close-x" id="btn-close-inspect" aria-label="Close inspection">✕</button>
+      </div>
+      <div class="inspect-body">
+        <div class="inspect-visual" id="inspect-visual"></div>
+        <div class="inspect-copy">
+          <h2 id="inspect-title">Smart-Glass Override Log</h2>
+          <div class="inspect-meta" id="inspect-meta">Window Console · 23:11–23:15</div>
+          <p id="inspect-summary"></p>
+          <div class="inspect-detail" id="inspect-detail"></div>
+        </div>
+      </div>
+      <div class="inspect-footer">
+        <span class="inspect-status" id="inspect-status">Added to Case File & Evidence Board</span>
+        <button id="btn-inspect-done" class="btn-primary">Return to Lounge</button>
+      </div>
+    </aside>
+
+    <!-- Evidence Board Overlay (Red String Deduction) -->
+    <section id="board-overlay" class="overlay-panel board-overlay hidden" aria-label="Evidence Board">
+      <div class="board-header">
+        <div>
+          <div class="panel-eyebrow">ACT II · EVIDENCE SYNTHESIS</div>
+          <h2 class="panel-title">Red-String Deduction Board</h2>
+        </div>
+        <div class="board-instructions">
+          Drag between pins (or click two cards) to connect clues, suspects, and timestamps. Invalid links spark and cost <strong>-5 Credibility</strong>.
+        </div>
+        <div class="board-header-actions">
+          <button id="btn-board-autolayout" class="btn-ghost btn-sm">Tidy Layout</button>
+          <button id="btn-board-to-suspects" class="btn-primary btn-sm">Interrogate Suspects →</button>
+        </div>
+      </div>
+      <div id="board-stage" class="board-stage">
+        <svg id="board-lines" class="board-lines" aria-hidden="true"></svg>
+        <canvas id="board-fx" class="board-fx" aria-hidden="true"></canvas>
+        <div id="board-nodes" class="board-nodes"></div>
+      </div>
+      <div id="board-feedback" class="board-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- Interrogation Overlay -->
+    <section id="interrogate-overlay" class="overlay-panel interrogate-overlay hidden" aria-label="Suspect Interrogation">
+      <div class="suspect-rail" id="suspect-rail"></div>
+      <div class="interrogate-stage">
+        <div class="portrait-backdrop" id="portrait-backdrop">
+          <div class="portrait-frame" id="portrait-frame"></div>
+          <div class="portrait-mood-chip" id="portrait-mood-chip">CALM</div>
+        </div>
+        <div class="dialogue-column">
+          <div class="suspect-header">
+            <div>
+              <div class="panel-eyebrow" id="suspect-role">TECH JOURNALIST</div>
+              <h2 class="suspect-name" id="suspect-name">Mara Vance</h2>
+            </div>
+            <div class="suspect-status-badges" id="suspect-status-badges"></div>
+          </div>
+
+          <div class="statement-strip" id="statement-strip" role="tablist" aria-label="Testimony topics"></div>
+
+          <div class="dialogue-box" id="dialogue-box" tabindex="0">
+            <div class="dialogue-speaker" id="dialogue-speaker">MARA VANCE</div>
+            <p class="dialogue-text" id="dialogue-text"></p>
+            <div class="dialogue-controls">
+              <span class="dialogue-hint" id="dialogue-hint">Click or press Space to continue</span>
+              <button id="btn-dialogue-next" class="btn-inline hidden">Continue ▸</button>
+            </div>
+          </div>
+
+          <!-- Present Evidence Bar (Contradiction Mechanic) -->
+          <div class="present-bar">
+            <div class="present-bar-head">
+              <span class="present-label">PRESENT EVIDENCE TO BREAK THIS ALIBI</span>
+              <span class="present-tip" id="present-tip">Select a clue from your Case File</span>
+            </div>
+            <div class="evidence-strip" id="evidence-strip"></div>
+            <div class="present-actions">
+              <button id="btn-present-evidence" class="btn-danger" disabled>
+                <span>Present Selected Clue</span>
+              </button>
+              <button id="btn-to-accuse-from-int" class="btn-ghost btn-sm">Proceed to Accusation →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act III: Final Accusation Overlay -->
+    <section id="accuse-overlay" class="overlay-panel accuse-overlay hidden" aria-label="Final Accusation">
+      <div class="accuse-container">
+        <div class="accuse-head">
+          <div class="panel-eyebrow">ACT III · FINAL TRIBUNAL</div>
+          <h2 class="panel-title">Name the Killer &amp; Reconstruct the Murder</h2>
+          <p class="accuse-sub">Choose your prime suspect, identify how Dr. Aris Sato was killed, and cite the decisive proof.</p>
+        </div>
+
+        <div class="accuse-grid">
+          <div class="accuse-step">
+            <div class="step-label"><span>01</span> Suspect</div>
+            <div id="accuse-suspects" class="accuse-choices"></div>
+          </div>
+          <div class="accuse-step">
+            <div class="step-label"><span>02</span> Murder Method</div>
+            <div id="accuse-methods" class="accuse-choices"></div>
+          </div>
+          <div class="accuse-step">
+            <div class="step-label"><span>03</span> Decisive Proof</div>
+            <div id="accuse-proofs" class="accuse-choices"></div>
+          </div>
+        </div>
+
+        <div class="accuse-footer">
+          <button id="btn-cold-case" class="btn-ghost">Close as Cold Case</button>
+          <div class="accuse-lock-wrap">
+            <span class="accuse-warning" id="accuse-warning">Select a suspect, method, and proof to issue your warrant.</span>
+            <button id="btn-submit-accusation" class="btn-danger btn-lg" disabled>Issue Warrant</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ending Scorecard Overlay -->
+    <section id="ending-overlay" class="overlay-panel ending-overlay hidden" aria-label="Case Resolution">
+      <div class="ending-card" id="ending-card">
+        <div class="ending-top">
+          <div>
+            <div class="ending-type" id="ending-type">TRUE CONVICTION</div>
+            <h2 class="ending-title" id="ending-title">The Dual-Key Alibi</h2>
+          </div>
+          <div class="rank-seal" id="ending-rank">S</div>
+        </div>
+        <div class="ending-body">
+          <div class="ending-portrait" id="ending-portrait"></div>
+          <div class="ending-narrative">
+            <p id="ending-text"></p>
+            <div class="ending-twist-box" id="ending-twist-box"></div>
+          </div>
+        </div>
+        <div class="scorecard-grid" id="scorecard-grid"></div>
+        <div class="ending-actions">
+          <button id="btn-replay" class="btn-primary btn-glow">Play Again</button>
+          <button id="btn-ending-inspect" class="btn-ghost">Review Case File</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Case File Drawer -->
+    <aside id="casefile-drawer" class="casefile-drawer" aria-label="Case File Drawer">
+      <div class="drawer-head">
+        <div>
+          <div class="panel-eyebrow">CASE FILE // NT-2091-04</div>
+          <h3>Dr. Aris Sato</h3>
+        </div>
+        <button class="close-x" id="btn-close-casefile" aria-label="Close Case File">✕</button>
+      </div>
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-dtab="clues">Clues</button>
+        <button class="drawer-tab" data-dtab="deductions">Deductions</button>
+        <button class="drawer-tab" data-dtab="log">Timeline</button>
+      </div>
+      <div class="drawer-content" id="drawer-content"></div>
+    </aside>
+
+    <!-- Dramatic Contradiction / Alert Stamp -->
+    <div id="stamp-overlay" class="stamp-overlay hidden" aria-hidden="true">
+      <div class="stamp-text" id="stamp-text">CONTRADICTION!</div>
+      <div class="stamp-sub" id="stamp-sub">ALIBI SHATTERED</div>
+    </div>
+
+    <!-- Subtle Hint Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Hidden Corner Demo / Judges Menu -->
+    <div class="demo-corner">
+      <button id="btn-demo-toggle" class="demo-trigger" title="Judges / Demo Controls">DEMO</button>
+      <div id="demo-menu" class="demo-menu hidden" role="menu">
+        <div class="demo-menu-title">Judges Quick Jump</div>
+        <button data-demo="act1">Act I · Clue Sweep</button>
+        <button data-demo="reveal_board">Reveal All Clues → Board</button>
+        <button data-demo="interrogate">Act II · Interrogation</button>
+        <button data-demo="accuse">Act III · Final Accusation</button>
+        <div class="demo-sep"></div>
+        <button data-demo="end_true">Preview: True Conviction</button>
+        <button data-demo="end_frame">Preview: Frame-Up</button>
+        <button data-demo="end_cold">Preview: Cold Case</button>
+        <div class="demo-sep"></div>
+        <button data-demo="max_cred">Restore Credibility (100)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-build classic scripts for instant load & file:// compatibility -->
+  <script src="src/data/caseData.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/portraits.js"></script>
+  <script src="src/scene.js"></script>
+  <script src="src/board.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
