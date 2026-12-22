@@ -646,7 +646,8 @@
   function renderAccusation() {
     const suspectWrap = $('accuse-suspects');
     suspectWrap.innerHTML = '';
-    DATA.suspects.forEach((s) => {
+    const allSuspects = [...DATA.suspects, ...(DATA.accuseExtraSuspects || [])];
+    allSuspects.forEach((s) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `choice-card${state.accuseSuspectId === s.id ? ' selected' : ''}`;
@@ -708,17 +709,17 @@
   }
 
   function resolveAccusation() {
-    const rightSuspect = state.accuseSuspectId === 'kenji';
+    const rightSuspect = state.accuseSuspectId === 'detective';
     const methodObj = DATA.accuseMethods.find((m) => m.id === state.accuseMethodId);
     const rightMethod = Boolean(methodObj && methodObj.correct);
-    const strongProof = ['ded_dual_key', 'ded_storm_trap', 'sync_receipt', 'kenji_fob'].includes(state.accuseProofId);
+    const strongProof = ['ded_self_verdict', 'ded_true_timeline', 'detective_charm', 'recovery_device', 'mother_file'].includes(state.accuseProofId);
 
     if (rightSuspect && rightMethod && strongProof) {
       showEnding('true', 'verdict');
     } else if (!rightSuspect) {
       showEnding('frame', 'wrong_suspect');
     } else {
-      // Right suspect, wrong method or weak proof -> Cold Case (escapes on technicality!)
+      // Right suspect, wrong method or weak proof -> Cold Case
       showEnding('cold', 'insufficient_proof');
     }
   }
@@ -935,11 +936,11 @@
         state.foundClues = DATA.clues.map((c) => c.id);
         scene.setFoundClues(state.foundClues);
       }
-      if (!state.deductions.includes('ded_dual_key')) {
-        state.deductions.push('ded_dual_key', 'ded_storm_trap');
+      if (!state.deductions.includes('ded_self_verdict')) {
+        state.deductions.push('ded_false_frame', 'ded_self_verdict');
         state.deductionNotes.push(
-          { id: 'ded_dual_key', title: 'DEDUCTION: Dual-Key Spoof', sub: 'Mara’s KEY-A + Kenji’s KEY-B armed the override.' },
-          { id: 'ded_storm_trap', title: 'DEDUCTION: The Storm Trap', sub: 'REV-4 cable bridged the override bus during storm seal.' }
+          { id: 'ded_false_frame', title: 'DEDUCTION: False Frame-Up', sub: 'Lifted print & moved object staged to frame the colleague.' },
+          { id: 'ded_self_verdict', title: 'DEDUCTION: The Mirror Confession', sub: 'Charm, mother’s dossier, and offline device expose the detective.' }
         );
       }
       updateHUD();

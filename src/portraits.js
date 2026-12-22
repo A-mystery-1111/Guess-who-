@@ -250,6 +250,41 @@
     </svg>`;
   }
 
+  function renderDetective(mood) {
+    const m = moodVars(mood);
+    return `
+    <svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Detective, ${mood}">
+      <defs>
+        <linearGradient id="detCoat" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b2230"/>
+          <stop offset="100%" stop-color="#05070c"/>
+        </linearGradient>
+        <radialGradient id="detAura" cx="50%" cy="36%" r="58%">
+          <stop offset="0%" stop-color="${m.rimColor}" stop-opacity="${m.auraOpacity}"/>
+          <stop offset="100%" stop-color="#04060b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="340" height="420" fill="url(#detAura)"/>
+      ${rainLines('det')}
+      <!-- Trench silhouette -->
+      <path d="M 28 420 L 58 296 Q 112 252 170 256 Q 228 252 282 296 L 312 420 Z" fill="url(#detCoat)" stroke="${m.rimColor}" stroke-width="1.6" stroke-opacity="0.5"/>
+      <path d="M 118 260 L 146 318 L 170 286 L 194 318 L 222 260" fill="none" stroke="${m.rimColor}" stroke-width="1.6" opacity="0.5"/>
+      <g transform="${m.headShift}">
+        <rect x="148" y="216" width="44" height="52" rx="14" fill="#182030"/>
+        <path d="M 122 146 Q 122 92 170 92 Q 218 92 218 146 Q 218 208 170 226 Q 122 208 122 146 Z" fill="#101521" stroke="${m.rimColor}" stroke-width="1.4" stroke-opacity="0.45"/>
+        <!-- Fedora brim & crown -->
+        <path d="M 110 112 L 128 60 Q 170 46 212 60 L 230 112 Z" fill="#090c14"/>
+        <ellipse cx="170" cy="116" rx="92" ry="14" fill="#070a11" stroke="${m.rimColor}" stroke-width="1.5" stroke-opacity="0.6"/>
+        <!-- Glowing shadowed eyes -->
+        <ellipse cx="148" cy="154" rx="9" ry="3.2" fill="${m.rimColor}" opacity="0.85"/>
+        <ellipse cx="192" cy="154" rx="9" ry="3.2" fill="${m.rimColor}" opacity="0.85"/>
+        <!-- Subtle charm glint near collar -->
+        <circle cx="170" cy="342" r="7" fill="none" stroke="#f5a64b" stroke-width="2"/>
+        <path d="M 170 335 L 170 322" stroke="#f5a64b" stroke-width="1.5"/>
+      </g>
+    </svg>`;
+  }
+
   function renderClueIcon(icon) {
     const map = {
       terminal: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -295,6 +330,16 @@
         <path d="M34 76 A32 32 0 1 1 86 76" stroke="#38e8ff" stroke-width="3" opacity="0.5"/>
         <line x1="60" y1="60" x2="84" y2="42" stroke="#ff3b5c" stroke-width="4" stroke-linecap="round"/>
         <circle cx="60" cy="60" r="6" fill="#f5a64b"/>
+      </svg>`,
+      object: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 14 L78 88 L60 104 L42 88 Z" fill="#18121f" stroke="#ff3b5c" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="60" y1="18" x2="60" y2="96" stroke="#f5a64b" stroke-width="2" opacity="0.7"/>
+      </svg>`,
+      charm: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 12 V34" stroke="#f5a64b" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="60" cy="68" r="30" fill="#1a1624" stroke="#f5a64b" stroke-width="3.5"/>
+        <path d="M60 46 L68 68 L60 90 L52 68 Z" fill="#38e8ff" opacity="0.8"/>
+        <circle cx="60" cy="68" r="5" fill="#fff"/>
       </svg>`
     };
     return map[icon] || map.terminal;
@@ -305,6 +350,7 @@
       if (suspectId === 'mara') return renderMara(mood);
       if (suspectId === 'kenji') return renderKenji(mood);
       if (suspectId === 'elena') return renderElena(mood);
+      if (suspectId === 'detective') return renderDetective(mood);
       // Fallback styled silhouette so a custom 4th suspect always renders cleanly!
       return renderKenji(mood).replace(/#f5a64b/g, '#a78bfa');
     },
