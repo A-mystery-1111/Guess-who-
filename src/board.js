@@ -1,5 +1,5 @@
 /**
- * GLASS RAIN — Interactive Red-String Evidence Board
+ * GUESS WHO? — Interactive Red-String Evidence Board
  * Drag nodes freely, drag from a pin (or click Link / click two cards)
  * to draw catenary red strings. Valid pairs unlock Deduction Nodes;
  * invalid pairs spark amber/red particles and cost credibility.

@@ -1,5 +1,5 @@
 /**
- * GLASS RAIN — Single Source of Truth Case Data Module
+ * GUESS WHO? — Single Source of Truth Case Data Module
  * ----------------------------------------------------
  * Edit this file to tweak copy, reorder clues, adjust contradiction rules,
  * or drop in a 4th suspect in minutes — no engine edits required!
@@ -13,7 +13,7 @@
   window.CASE_DATA = {
     meta: {
       caseId: 'NT-2091-04',
-      title: 'Glass Rain',
+      title: 'GUESS WHO?',
       victim: 'Dr. Aris Sato',
       location: 'Skyline Penthouse 88 — Neo-Tokyo Bay',
       startingCredibility: 100,

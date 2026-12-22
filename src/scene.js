@@ -1,5 +1,5 @@
 /**
- * GLASS RAIN — 2.5D Penthouse Lounge Canvas Renderer
+ * GUESS WHO? — 2.5D Penthouse Lounge Canvas Renderer
  * Parallax Neo-Tokyo skyline, multi-plane coastal rain, lightning,
  * volumetric light shafts, floor reflections, floating dust motes,
  * and smooth camera pan/zoom locked to interactive hotspots.

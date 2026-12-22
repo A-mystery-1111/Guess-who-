@@ -1,5 +1,5 @@
 /**
- * GLASS RAIN — Main Game Controller & State Machine
+ * GUESS WHO? — Main Game Controller & State Machine
  * Coordinates Scene, Evidence Board, Interrogations, Case File,
  * Credibility meter, Endings, Scorecard, Keyboard Shortcuts & Demo Menu.
  */

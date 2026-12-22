@@ -1,5 +1,5 @@
 /**
- * GLASS RAIN — Procedural Web Audio API Soundscape & Foley
+ * GUESS WHO? — Procedural Web Audio API Soundscape & Foley
  * Zero external audio files. Safe autoplay unlock + mute toggle.
  */
 (function () {

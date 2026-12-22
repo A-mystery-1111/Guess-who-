@@ -1,5 +1,5 @@
 /**
- * GLASS RAIN — Custom Stylized SVG Character Portraits & Clue Icons
+ * GUESS WHO? — Custom Stylized SVG Character Portraits & Clue Icons
  * Zero external image dependencies. Expression states: calm | defensive | cornered
  */
 (function () {
