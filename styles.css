@@ -496,11 +496,11 @@ html, body {
 }
 
 .title-card {
-  max-width: 640px;
+  max-width: 720px;
   width: 100%;
-  padding: 36px 42px;
+  padding: 28px 34px;
   border-radius: 10px;
-  background: linear-gradient(160deg, rgba(16, 13, 10, 0.78), rgba(10, 8, 6, 0.84));
+  background: linear-gradient(160deg, rgba(16, 13, 10, 0.84), rgba(10, 8, 6, 0.90));
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(240, 186, 101, 0.08);
   text-align: center;
@@ -508,6 +508,64 @@ html, body {
   overflow: hidden;
   backdrop-filter: blur(6px);
 }
+
+.premise-sub {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.mechanic-map {
+  margin: 16px auto 0;
+  width: 100%;
+  border: 1px solid var(--line-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(18, 14, 10, 0.78);
+  text-align: left;
+  font-size: 11.5px;
+}
+
+.mech-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 1fr;
+  gap: 10px;
+  padding: 7px 12px;
+  border-top: 1px solid rgba(196, 154, 82, 0.14);
+  line-height: 1.35;
+  color: #dcd1be;
+}
+
+.mech-row span:first-child {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.mech-head {
+  border-top: none;
+  background: rgba(196, 154, 82, 0.16);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.devpost-takeaway {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line-subtle);
+  background: rgba(24, 19, 14, 0.72);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.devpost-takeaway strong { color: var(--amber); }
 
 .title-card::before {
   content: '';

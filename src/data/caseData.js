@@ -11,6 +11,8 @@
       title: 'GUESS WHO?',
       victim: 'Dr. Aris Sato',
       location: 'Gaslamp Medical Annex — 3rd Floor Study',
+      realProblem: 'Sorting truth from conflicting stories, rumors, and blame under pressure.',
+      howItSolves: 'Turns critical thinking into play: gather primary clues, connect corroborating facts on a red-string board, break contradictions, and protect your credibility before accusing.',
       startingCredibility: 100,
       invalidLinkPenalty: 5,
       wrongPresentPenalty: 12,

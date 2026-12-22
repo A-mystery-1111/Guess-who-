@@ -92,21 +92,29 @@
     <!-- Intro / Title Overlay -->
     <section id="title-screen" class="title-screen">
       <div class="title-card">
-        <div class="case-tag">CASE FILE // NT-2091-04 · GASLAMP DISTRICT · 23:15</div>
+        <div class="case-tag">LARPATHON 2026 · REAL PROBLEM → PLAYABLE GAME · VN-1897-04</div>
         <h1 class="title-logo">GUESS <span class="title-accent">WHO?</span></h1>
         <p class="title-premise">
-          23:15. A cold fog settles over the cobblestones. A renowned medical researcher—whose patients died mysteriously—is found dead in a locked room, initially ruled an oxygen malfunction. Three suspects carry conflicting alibis. Follow the gaslight carefully… until you discover who locked the door.
+          <strong>The Real Problem:</strong> Sorting truth from conflicting stories, rumors, and blame under pressure—when jumping to conclusions hurts the wrong person (or hides your own blind spot).
+          <br/><span class="premise-sub">Play through a foggy Victorian-noir locked-room mystery at 23:15 to see how fact-checking beats panic.</span>
         </p>
+        <div class="mechanic-map" aria-label="How the real problem maps to game mechanics">
+          <div class="mech-row mech-head"><span>Mechanic</span><span>Real-Life Problem</span><span>How You Solve It</span></div>
+          <div class="mech-row"><span>The Clock</span><span>Rushing judgments before all facts arrive</span><span>Investigate calmly before issuing a verdict</span></div>
+          <div class="mech-row"><span>Credibility</span><span>Losing trust when repeating unverified claims</span><span>Protect it by citing proof, not guesses</span></div>
+          <div class="mech-row"><span>Red-String Board</span><span>Scattered rumors &amp; noisy half-truths</span><span>Link corroborating clues to reveal the frame-up</span></div>
+          <div class="mech-row"><span>Contradictions</span><span>Conflicting alibis &amp; defensive stories</span><span>Cross-check statements against physical logs</span></div>
+        </div>
         <div class="title-meta">
           <span>3 Acts · 5–8 min</span>
           <span class="meta-sep">•</span>
           <span>8 Clues · 3 Suspects · 3 Endings</span>
           <span class="meta-sep">•</span>
-          <span>Zero External Assets</span>
+          <span>100% Browser-Playable</span>
         </div>
         <div class="title-actions">
           <button id="btn-start" class="btn-primary btn-glow">
-            <span>Enter Penthouse</span>
+            <span>Enter Gaslamp Alley</span>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
@@ -126,7 +134,7 @@
     <!-- Bottom Scene Objective / Hint Strip -->
     <div id="scene-prompt" class="scene-prompt hidden">
       <div class="prompt-dot"></div>
-      <span id="scene-prompt-text">Inspect glowing hotspots around the penthouse lounge to recover wiped evidence.</span>
+      <span id="scene-prompt-text">Inspect glowing hotspots along the foggy alley to separate real evidence from rumor.</span>
       <button id="btn-scene-next" class="btn-inline hidden">Open Evidence Board →</button>
     </div>
 
@@ -273,6 +281,9 @@
           </div>
         </div>
         <div class="scorecard-grid" id="scorecard-grid"></div>
+        <div class="devpost-takeaway" id="ending-takeaway">
+          <strong>Real-Life Takeaway:</strong> In daily life, conflicting stories and pressure push us to blame the loudest suspect. Checking primary sources first—and questioning our own bias—prevents false frame-ups.
+        </div>
         <div class="ending-actions">
           <button id="btn-replay" class="btn-primary btn-glow">Play Again</button>
           <button id="btn-ending-inspect" class="btn-ghost">Review Case File</button>
